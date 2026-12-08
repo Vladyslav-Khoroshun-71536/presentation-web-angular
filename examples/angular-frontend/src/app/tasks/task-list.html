@@ -1,0 +1,44 @@
+<section class="card filters">
+  <label>
+    Category
+    <select data-testid="category-filter" (change)="onCategoryChange($any($event.target).value)">
+      <option value="">All categories</option>
+      @for (category of categories(); track category.id) {
+        <option [value]="category.id">{{ category.name }}</option>
+      }
+    </select>
+  </label>
+  <label>
+    Status
+    <select data-testid="status-filter" (change)="onStatusChange($any($event.target).value)">
+      <option value="">All</option>
+      <option value="false">Incomplete</option>
+      <option value="true">Completed</option>
+    </select>
+  </label>
+  <a class="button primary" routerLink="/tasks/new">+ New task</a>
+</section>
+
+@if (error()) {
+  <p class="message error" role="alert">{{ error() }}</p>
+}
+
+@if (loading()) {
+  <p class="message">Loading tasks…</p>
+} @else {
+  <ul class="task-list">
+    @for (task of tasks(); track task.id) {
+      <li>
+        <app-task-item
+          [task]="task"
+          [categories]="categories()"
+          (toggled)="toggle($event)"
+          (deleted)="remove($event)"
+          (categoryChanged)="changeCategory($event.task, $event.categoryId)"
+        />
+      </li>
+    } @empty {
+      <li class="message">No tasks match the selected filters.</li>
+    }
+  </ul>
+}

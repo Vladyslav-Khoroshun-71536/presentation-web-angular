@@ -1,0 +1,12 @@
+<header class="topbar">
+  <h1>Task Manager <small>Angular client</small></h1>
+  <nav>
+    <a routerLink="/tasks" routerLinkActive="active">Tasks</a>
+    <a routerLink="/categories" routerLinkActive="active">Categories</a>
+    <a routerLink="/statistics" routerLinkActive="active">Statistics</a>
+  </nav>
+</header>
+<main class="container">
+  <router-outlet />
+</main>
+<footer class="footer">Team Project IT – students {{ authors }}</footer>

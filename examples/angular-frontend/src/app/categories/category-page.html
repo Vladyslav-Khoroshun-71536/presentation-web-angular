@@ -1,0 +1,20 @@
+<section class="card">
+  <h2>Categories</h2>
+  @if (error()) {
+    <p class="message error" role="alert">{{ error() }}</p>
+  }
+  <ul class="chips">
+    @for (category of categories(); track category.id) {
+      <li>{{ category.name }} <small>#{{ category.id }}</small></li>
+    } @empty {
+      <li>No categories yet.</li>
+    }
+  </ul>
+  <form class="inline-form" (ngSubmit)="add()">
+    <input type="text" [formControl]="name" placeholder="New category, e.g. Hobby" />
+    <button type="submit" class="primary">Add category</button>
+  </form>
+  @if (name.touched && name.hasError('required')) {
+    <p class="field-error">Category name is required.</p>
+  }
+</section>

@@ -1,0 +1,42 @@
+<section class="card">
+  <h2>{{ isEdit ? 'Edit task #' + id() : 'New task' }}</h2>
+
+  @if (error()) {
+    <p class="message error" role="alert">{{ error() }}</p>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <label>
+      Title
+      <input type="text" formControlName="title" placeholder="e.g. Prepare presentation" />
+    </label>
+    @if (form.controls.title.touched && form.controls.title.hasError('required')) {
+      <p class="field-error">Title is required.</p>
+    }
+    @if (form.controls.title.hasError('maxlength')) {
+      <p class="field-error">Title can have at most 120 characters.</p>
+    }
+
+    <label>
+      Description
+      <textarea formControlName="description" rows="3" placeholder="Optional"></textarea>
+    </label>
+
+    <label>
+      Category
+      <select formControlName="categoryId">
+        <option [ngValue]="null">No category</option>
+        @for (category of categories(); track category.id) {
+          <option [ngValue]="category.id">{{ category.name }}</option>
+        }
+      </select>
+    </label>
+
+    <div class="form-buttons">
+      <button type="submit" class="primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : isEdit ? 'Save changes' : 'Add task' }}
+      </button>
+      <a class="button" routerLink="/tasks">Cancel</a>
+    </div>
+  </form>
+</section>

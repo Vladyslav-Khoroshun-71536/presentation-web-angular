@@ -1,0 +1,22 @@
+<div class="task-main">
+  <h3>{{ task().title }}</h3>
+  @if (task().description) {
+    <p>{{ task().description }}</p>
+  }
+  <span class="badge">{{ task().category_name ?? 'No category' }}</span>
+  <span class="badge status">{{ task().completed ? 'Completed' : 'Not completed' }}</span>
+  <small class="created">Created {{ task().created_at | date: 'dd.MM.yyyy HH:mm' }}</small>
+</div>
+<div class="task-actions">
+  <button type="button" (click)="toggled.emit(task())">
+    {{ task().completed ? 'Mark incomplete' : 'Mark complete' }}
+  </button>
+  <a class="button" [routerLink]="['/tasks', task().id, 'edit']">Edit</a>
+  <button type="button" class="danger" (click)="deleted.emit(task())">Delete</button>
+  <select aria-label="Change category" (change)="onCategoryChange($any($event.target).value)">
+    <option value="" [selected]="task().category_id === null">No category</option>
+    @for (category of categories(); track category.id) {
+      <option [value]="category.id" [selected]="category.id === task().category_id">{{ category.name }}</option>
+    }
+  </select>
+</div>

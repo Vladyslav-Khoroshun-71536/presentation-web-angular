@@ -1,0 +1,5 @@
+--automation-read-root/
+--automation-write-root/
+doc.zip
+node_modules/
+target/
