@@ -185,10 +185,6 @@ FROM tasks t LEFT JOIN categories c ON c.id = t.category_id;
 | Angular production build | `npm run build` | initial bundle ≈ 287 kB raw / ≈ 78 kB transfer, 5 lazy chunks |
 | Manual scenario | see `examples/angular-frontend/README.md` | list, filters, create/edit/delete, validation, statistics, persistence |
 
-Screenshots (`doc/`): **TODO – add real screenshots** from your own run:
-`application-running.png` (deployed app), `angular-client.png` (localhost:4200),
-`api-requests.png` (DevTools Network tab with PATCH/POST), `tests-passing.png` (`npm test` output), `build-output.png` (`npm run build` output).
-
 ## Known limitations
 
 - The plain JS client reads `payload.error`, but the API returns `message`, so it shows a generic error text.
